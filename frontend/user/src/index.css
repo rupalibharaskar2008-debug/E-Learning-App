@@ -1,0 +1,44 @@
+@import "tailwindcss";/* =====================================
+   LEARNING IMAGE FLOAT ANIMATION
+===================================== */
+
+@keyframes learningFloat {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-learning {
+  animation: learningFloat 4s ease-in-out infinite;
+}
+
+
+/* =====================================
+   FLOATING ANIMATION
+===================================== */
+
+@keyframes floating {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.float-animation {
+  animation: floating 3s ease-in-out infinite;
+}

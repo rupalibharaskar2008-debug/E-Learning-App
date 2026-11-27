@@ -1,0 +1,55 @@
+/* Floating Animation */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.float-animation {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Rotating Blob */
+
+@keyframes rotateBlob {
+
+  0%{
+    transform:rotate(0deg);
+  }
+
+  100%{
+    transform:rotate(360deg);
+  }
+
+}
+
+.rotate-blob{
+  animation:rotateBlob 25s linear infinite;
+}
+
+
+/* Glow */
+
+@keyframes glow{
+
+0%,100%{
+box-shadow:0 0 20px rgba(168,85,247,.3);
+}
+
+50%{
+box-shadow:0 0 60px rgba(168,85,247,.8);
+}
+
+}
+
+.glow{
+animation:glow 3s infinite;
+}
