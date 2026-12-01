@@ -1,8 +1,10 @@
 
+
 import { useContext, useEffect, useState } from "react";
 import { ThemeContext } from "../context/ThemeContext";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
+import API_URL from "../api";
 
 function CourseDetails() {
   const { id } = useParams();
@@ -18,14 +20,12 @@ function CourseDetails() {
   const [enrollMessage, setEnrollMessage] = useState("");
   const [enrolling, setEnrolling] = useState(false);
 
-  // =========================
   // FETCH COURSE
-  // =========================
   useEffect(() => {
     const fetchCourse = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:3000/api/courses/${id}`
+          `${API_URL}/api/courses/${id}`
         );
 
         setCourse(response.data);
@@ -39,31 +39,22 @@ function CourseDetails() {
     fetchCourse();
   }, [id]);
 
-  // =========================
   // ENROLL COURSE
-  // =========================
   const handleEnroll = async () => {
-    // Check login
     const isLoggedIn =
       localStorage.getItem("userLoggedIn") === "true";
 
-    // User not logged in
     if (!isLoggedIn) {
       localStorage.setItem("selectedCourseId", id);
-
       navigate("/login");
-
       return;
     }
 
-    // Get user data
     const userData = localStorage.getItem("user");
 
     if (!userData) {
       localStorage.removeItem("userLoggedIn");
-
       navigate("/login");
-
       return;
     }
 
@@ -78,27 +69,19 @@ function CourseDetails() {
       localStorage.removeItem("userLoggedIn");
 
       navigate("/login");
-
       return;
     }
 
-    // Check User ID
     if (!user._id) {
       localStorage.removeItem("userLoggedIn");
       localStorage.removeItem("user");
 
       navigate("/login");
-
       return;
     }
 
-    // =========================
-    // IF ALREADY ENROLLED
-    // =========================
     if (isEnrolled) {
-      // Learning page can be connected here later
       navigate(`/courses/${id}/learn`);
-
       return;
     }
 
@@ -106,21 +89,16 @@ function CourseDetails() {
       setEnrolling(true);
       setEnrollMessage("");
 
-      // Send enrollment request
       const response = await axios.post(
-        "http://localhost:3000/api/enrollments",
+        `${API_URL}/api/enrollments`,
         {
           userId: user._id,
           courseId: id,
         }
       );
 
-      console.log(
-        "Enrollment successful:",
-        response.data
-      );
+      console.log("Enrollment successful:", response.data);
 
-      // Course enrolled
       setIsEnrolled(true);
 
       setEnrollMessage(
@@ -134,9 +112,6 @@ function CourseDetails() {
         error.response?.data?.message ||
         "Something went wrong while enrolling.";
 
-      // =========================
-      // ALREADY ENROLLED
-      // =========================
       if (
         errorMessage
           .toLowerCase()
@@ -155,9 +130,7 @@ function CourseDetails() {
     }
   };
 
-  // =========================
   // LOADING
-  // =========================
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -168,9 +141,7 @@ function CourseDetails() {
     );
   }
 
-  // =========================
   // COURSE NOT FOUND
-  // =========================
   if (!course) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -181,9 +152,7 @@ function CourseDetails() {
     );
   }
 
-  // =========================
   // COURSE DETAILS UI
-  // =========================
   return (
     <div
       className={`min-h-screen py-12 px-6 ${
@@ -230,7 +199,6 @@ function CourseDetails() {
         {/* Course Information */}
         <div className="mt-8 space-y-4 text-lg">
 
-          {/* Instructor */}
           <p
             className={
               darkMode
@@ -241,7 +209,6 @@ function CourseDetails() {
             👨‍🏫 Instructor: {course.instructor}
           </p>
 
-          {/* Duration */}
           <p
             className={
               darkMode
@@ -252,7 +219,6 @@ function CourseDetails() {
             ⏱️ Duration: {course.duration}
           </p>
 
-          {/* Category */}
           <p
             className={
               darkMode

@@ -1,7 +1,7 @@
 
-
 import { useState } from "react";
 import axios from "axios";
+import API_URL from "../api";
 
 function AddCourse() {
   const [course, setCourse] = useState({
@@ -32,18 +32,14 @@ function AddCourse() {
   // Lesson title change
   const handleLessonTitleChange = (index, value) => {
     const updatedLessons = [...lessons];
-
     updatedLessons[index].title = value;
-
     setLessons(updatedLessons);
   };
 
   // Lesson video change
   const handleVideoChange = (index, file) => {
     const updatedLessons = [...lessons];
-
     updatedLessons[index].video = file;
-
     setLessons(updatedLessons);
   };
 
@@ -113,7 +109,7 @@ function AddCourse() {
       });
 
       const response = await axios.post(
-        "http://localhost:3000/api/courses",
+        `${API_URL}/api/courses`,
         formData
       );
 
@@ -141,7 +137,6 @@ function AddCourse() {
       ]);
     } catch (error) {
       console.log("Error adding course:", error);
-
       console.log("Backend error:", error.response?.data);
 
       alert(
@@ -157,7 +152,6 @@ function AddCourse() {
       {/* Header */}
       <div className="mb-8">
         <div className="flex items-center gap-3">
-
           <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 via-fuchsia-500 to-pink-500 flex items-center justify-center text-2xl shadow-lg shadow-purple-500/30">
             ➕
           </div>
@@ -171,7 +165,6 @@ function AddCourse() {
               Create a new course for students.
             </p>
           </div>
-
         </div>
       </div>
 
@@ -301,9 +294,8 @@ function AddCourse() {
           />
         </div>
 
-        {/* ================= LESSONS ================= */}
+        {/* LESSONS */}
         <div className="border-t border-purple-500/20 pt-7 mt-2">
-
           <div className="flex items-center justify-between mb-5">
             <div>
               <h2 className="text-2xl font-bold text-purple-200">
@@ -321,10 +313,8 @@ function AddCourse() {
               key={index}
               className="mb-5 p-5 rounded-2xl bg-black/20 border border-purple-500/20"
             >
-
               {/* Lesson Header */}
               <div className="flex items-center justify-between mb-4">
-
                 <h3 className="text-lg font-semibold text-fuchsia-300">
                   Lesson {index + 1}
                 </h3>
@@ -338,12 +328,10 @@ function AddCourse() {
                     🗑 Remove
                   </button>
                 )}
-
               </div>
 
               {/* Lesson Title */}
               <div className="mb-4">
-
                 <label className="block text-purple-200 font-medium mb-2">
                   Lesson Title
                 </label>
@@ -352,20 +340,15 @@ function AddCourse() {
                   type="text"
                   value={lesson.title}
                   onChange={(e) =>
-                    handleLessonTitleChange(
-                      index,
-                      e.target.value
-                    )
+                    handleLessonTitleChange(index, e.target.value)
                   }
                   placeholder={`Enter Lesson ${index + 1} title`}
                   className="w-full bg-black/20 border border-purple-400/20 text-white placeholder-gray-500 rounded-xl px-4 py-3 outline-none transition focus:border-fuchsia-500 focus:ring-2 focus:ring-purple-500/20"
                 />
-
               </div>
 
               {/* Video Upload */}
               <div>
-
                 <label className="block text-purple-200 font-medium mb-2">
                   🎥 Lesson Video
                 </label>
@@ -374,10 +357,7 @@ function AddCourse() {
                   type="file"
                   accept="video/*"
                   onChange={(e) =>
-                    handleVideoChange(
-                      index,
-                      e.target.files[0]
-                    )
+                    handleVideoChange(index, e.target.files[0])
                   }
                   className="w-full bg-black/20 border border-purple-400/20 text-gray-300 rounded-xl px-4 py-3 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-purple-600 file:text-white hover:file:bg-purple-500"
                 />
@@ -387,9 +367,7 @@ function AddCourse() {
                     ✅ Selected: {lesson.video.name}
                   </p>
                 )}
-
               </div>
-
             </div>
           ))}
 
@@ -401,7 +379,6 @@ function AddCourse() {
           >
             ➕ Add Another Lesson
           </button>
-
         </div>
 
         {/* Submit Button */}
@@ -411,7 +388,6 @@ function AddCourse() {
         >
           ➕ Add Course
         </button>
-
       </form>
     </div>
   );

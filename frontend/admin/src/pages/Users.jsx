@@ -1,4 +1,6 @@
+
 import { useEffect, useState } from "react";
+import API_URL from "../api";
 
 function Users() {
   const [users, setUsers] = useState([]);
@@ -18,7 +20,7 @@ function Users() {
     try {
       setLoading(true);
 
-      const response = await fetch("http://localhost:3000/api/users");
+      const response = await fetch(`${API_URL}/api/users`);
 
       if (!response.ok) {
         throw new Error("Failed to fetch users");
@@ -54,7 +56,7 @@ function Users() {
       setAdding(true);
 
       const response = await fetch(
-        "http://localhost:3000/api/users",
+        `${API_URL}/api/users`,
         {
           method: "POST",
           headers: {
@@ -102,7 +104,7 @@ function Users() {
 
     try {
       const response = await fetch(
-        `http://localhost:3000/api/users/${id}`,
+        `${API_URL}/api/users/${id}`,
         {
           method: "DELETE",
         }

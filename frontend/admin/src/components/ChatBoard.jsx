@@ -1,5 +1,7 @@
+
 import { useState } from "react";
 import axios from "axios";
+import API_URL from "../api";
 
 function ChatBoard() {
   const [message, setMessage] = useState("");
@@ -24,7 +26,7 @@ function ChatBoard() {
 
     try {
       const response = await axios.post(
-        "http://localhost:3000/api/ai-chat",
+        `${API_URL}/api/ai-chat`,
         {
           message: userMessage,
         }

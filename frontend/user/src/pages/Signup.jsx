@@ -1,4 +1,6 @@
+
 import { useState } from "react";
+import API_URL from "../api";
 
 function Signup() {
   const [formData, setFormData] = useState({
@@ -32,7 +34,7 @@ function Signup() {
       setLoading(true);
 
       // Send data to backend
-      const response = await fetch("http://localhost:3000/api/users", {
+      const response = await fetch(`${API_URL}/api/users`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

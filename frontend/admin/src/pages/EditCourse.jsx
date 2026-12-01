@@ -1,6 +1,8 @@
+
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate, useParams } from "react-router-dom";
+import API_URL from "../api";
 
 function EditCourse() {
   const { id } = useParams();
@@ -17,7 +19,6 @@ function EditCourse() {
   });
 
   const [lessons, setLessons] = useState([]);
-
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState(false);
 
@@ -26,7 +27,7 @@ function EditCourse() {
     const fetchCourse = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:3000/api/courses/${id}`
+          `${API_URL}/api/courses/${id}`
         );
 
         const data = response.data;
@@ -70,18 +71,14 @@ function EditCourse() {
   // LESSON TITLE CHANGE
   const handleLessonTitleChange = (index, value) => {
     const updatedLessons = [...lessons];
-
     updatedLessons[index].title = value;
-
     setLessons(updatedLessons);
   };
 
   // VIDEO CHANGE
   const handleVideoChange = (index, file) => {
     const updatedLessons = [...lessons];
-
     updatedLessons[index].videoFile = file;
-
     setLessons(updatedLessons);
   };
 
@@ -102,7 +99,6 @@ function EditCourse() {
     const updatedLessons = lessons.filter(
       (_, lessonIndex) => lessonIndex !== index
     );
-
     setLessons(updatedLessons);
   };
 
@@ -110,7 +106,6 @@ function EditCourse() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Check lessons
     for (let i = 0; i < lessons.length; i++) {
       if (!lessons[i].title.trim()) {
         alert(`Please enter Lesson ${i + 1} title`);
@@ -152,14 +147,12 @@ function EditCourse() {
       });
 
       const response = await axios.patch(
-        `http://localhost:3000/api/courses/${id}`,
+        `${API_URL}/api/courses/${id}`,
         formData
       );
 
       console.log(response.data);
-
       alert("Course updated successfully! 🎉");
-
       navigate("/courses");
     } catch (error) {
       console.log("Error updating course:", error);
@@ -185,13 +178,11 @@ function EditCourse() {
 
   return (
     <div className="min-h-screen bg-gray-100 p-8">
-
       {/* HEADER */}
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-purple-700">
           ✏️ Edit Course
         </h1>
-
         <p className="mt-2 text-gray-600">
           Update course information and manage lessons
         </p>
@@ -202,20 +193,17 @@ function EditCourse() {
         onSubmit={handleSubmit}
         className="mx-auto max-w-5xl rounded-2xl bg-white p-8 shadow-lg"
       >
-
         {/* COURSE DETAILS */}
         <h2 className="mb-6 text-2xl font-bold text-gray-800">
           📚 Course Details
         </h2>
 
         <div className="grid gap-5 md:grid-cols-2">
-
           {/* TITLE */}
           <div>
             <label className="mb-2 block font-semibold text-gray-700">
               Course Title
             </label>
-
             <input
               type="text"
               name="title"
@@ -231,7 +219,6 @@ function EditCourse() {
             <label className="mb-2 block font-semibold text-gray-700">
               Instructor
             </label>
-
             <input
               type="text"
               name="instructor"
@@ -247,7 +234,6 @@ function EditCourse() {
             <label className="mb-2 block font-semibold text-gray-700">
               Category
             </label>
-
             <input
               type="text"
               name="category"
@@ -263,7 +249,6 @@ function EditCourse() {
             <label className="mb-2 block font-semibold text-gray-700">
               Duration
             </label>
-
             <input
               type="text"
               name="duration"
@@ -279,7 +264,6 @@ function EditCourse() {
             <label className="mb-2 block font-semibold text-gray-700">
               Price
             </label>
-
             <input
               type="number"
               name="price"
@@ -295,7 +279,6 @@ function EditCourse() {
             <label className="mb-2 block font-semibold text-gray-700">
               Image URL
             </label>
-
             <input
               type="text"
               name="image"
@@ -312,7 +295,6 @@ function EditCourse() {
           <label className="mb-2 block font-semibold text-gray-700">
             Description
           </label>
-
           <textarea
             name="description"
             value={course.description}
@@ -325,9 +307,7 @@ function EditCourse() {
 
         {/* LESSONS */}
         <div className="mt-10">
-
           <div className="mb-5 flex items-center justify-between">
-
             <h2 className="text-2xl font-bold text-gray-800">
               🎥 Course Lessons
             </h2>
@@ -339,7 +319,6 @@ function EditCourse() {
             >
               + Add Lesson
             </button>
-
           </div>
 
           {lessons.length === 0 && (
@@ -363,9 +342,7 @@ function EditCourse() {
               key={index}
               className="mb-5 rounded-xl border border-purple-200 bg-purple-50 p-5"
             >
-
               <div className="mb-4 flex items-center justify-between">
-
                 <h3 className="text-lg font-bold text-purple-700">
                   Lesson {index + 1}
                 </h3>
@@ -379,7 +356,6 @@ function EditCourse() {
                     🗑️ Remove
                   </button>
                 )}
-
               </div>
 
               {/* LESSON TITLE */}
@@ -403,7 +379,6 @@ function EditCourse() {
                   <p className="font-semibold text-green-600">
                     ✅ Video already uploaded
                   </p>
-
                   <p className="mt-1 break-all text-sm text-gray-500">
                     {lesson.video}
                   </p>
@@ -431,15 +406,12 @@ function EditCourse() {
                   📹 {lesson.videoFile.name}
                 </p>
               )}
-
             </div>
           ))}
-
         </div>
 
         {/* BUTTONS */}
         <div className="mt-10 flex gap-4">
-
           <button
             type="button"
             onClick={() => navigate("/courses")}
@@ -457,9 +429,7 @@ function EditCourse() {
               ? "Updating..."
               : "💾 Update Course"}
           </button>
-
         </div>
-
       </form>
     </div>
   );

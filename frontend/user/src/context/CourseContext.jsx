@@ -1,6 +1,8 @@
 
+
 import { createContext, useEffect, useState } from "react";
 import axios from "axios";
+import API_URL from "../api";
 
 export const CourseContext = createContext();
 
@@ -10,7 +12,7 @@ export function CourseProvider({ children }) {
   async function fetchCourses() {
     try {
       const response = await axios.get(
-        "http://localhost:3000/api/courses"
+        `${API_URL}/api/courses`
       );
 
       setCourses(response.data.courses || []);
@@ -30,4 +32,3 @@ export function CourseProvider({ children }) {
     </CourseContext.Provider>
   );
 }
-

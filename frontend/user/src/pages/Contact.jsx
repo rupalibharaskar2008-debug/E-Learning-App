@@ -1,6 +1,8 @@
 
+
 import { useState } from "react";
 import axios from "axios";
+import API_URL from "../api";
 
 function Contact() {
   const [formData, setFormData] = useState({
@@ -33,7 +35,7 @@ function Contact() {
 
     try {
       const response = await axios.post(
-        "http://localhost:3000/api/contacts",
+        `${API_URL}/api/contacts`,
         formData
       );
 
@@ -69,7 +71,6 @@ function Contact() {
 
       <div className="absolute bottom-10 left-1/3 w-72 h-72 bg-violet-600/20 rounded-full blur-3xl"></div>
 
-
       {/* Heading */}
       <div className="relative text-center max-w-3xl mx-auto mb-14">
 
@@ -93,15 +94,12 @@ function Contact() {
 
       </div>
 
-
       {/* Main Section */}
       <div className="relative max-w-6xl mx-auto grid md:grid-cols-2 gap-10">
-
 
         {/* Contact Information */}
         <div className="group bg-white/[0.07] backdrop-blur-xl border border-purple-400/20 rounded-3xl p-8 md:p-10 shadow-2xl shadow-purple-900/20 hover:border-purple-400/50 transition-all duration-500">
 
-          {/* Icon */}
           <div className="w-16 h-16 flex items-center justify-center rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 text-3xl mb-7 shadow-lg shadow-purple-500/30">
             🤝
           </div>
@@ -114,7 +112,6 @@ function Contact() {
             Whether you have a question about our courses or want to share
             your feedback, our team is here to help.
           </p>
-
 
           {/* Email */}
           <div className="flex items-start gap-5 mb-7 group/item">
@@ -135,7 +132,6 @@ function Contact() {
 
           </div>
 
-
           {/* Phone */}
           <div className="flex items-start gap-5 mb-7 group/item">
 
@@ -154,7 +150,6 @@ function Contact() {
             </div>
 
           </div>
-
 
           {/* Location */}
           <div className="flex items-start gap-5 group/item">
@@ -175,7 +170,6 @@ function Contact() {
 
           </div>
 
-
           {/* Small Bottom Box */}
           <div className="mt-10 p-5 rounded-2xl bg-gradient-to-r from-purple-500/10 to-pink-500/10 border border-purple-400/20">
 
@@ -187,7 +181,6 @@ function Contact() {
           </div>
 
         </div>
-
 
         {/* Contact Form */}
         <div className="bg-white/[0.07] backdrop-blur-xl border border-purple-400/20 rounded-3xl p-8 md:p-10 shadow-2xl shadow-purple-900/20 hover:border-purple-400/50 transition-all duration-500">
@@ -204,9 +197,7 @@ function Contact() {
 
           </div>
 
-
           <form onSubmit={handleSubmit} className="space-y-5">
-
 
             {/* Name */}
             <div>
@@ -227,7 +218,6 @@ function Contact() {
 
             </div>
 
-
             {/* Email */}
             <div>
 
@@ -246,7 +236,6 @@ function Contact() {
               />
 
             </div>
-
 
             {/* Subject */}
             <div>
@@ -267,7 +256,6 @@ function Contact() {
 
             </div>
 
-
             {/* Message */}
             <div>
 
@@ -287,7 +275,6 @@ function Contact() {
 
             </div>
 
-
             {/* Error Message */}
             {error && (
               <div className="px-4 py-3 rounded-xl bg-red-500/10 border border-red-400/20">
@@ -297,7 +284,6 @@ function Contact() {
               </div>
             )}
 
-
             {/* Success Message */}
             {submitted && (
               <div className="px-4 py-3 rounded-xl bg-green-500/10 border border-green-400/20">
@@ -306,7 +292,6 @@ function Contact() {
                 </p>
               </div>
             )}
-
 
             {/* Submit Button */}
             <button
@@ -323,7 +308,6 @@ function Contact() {
 
       </div>
 
-
       {/* Bottom Section */}
       <div className="relative text-center mt-20">
 
@@ -338,4 +322,3 @@ function Contact() {
 }
 
 export default Contact;
-

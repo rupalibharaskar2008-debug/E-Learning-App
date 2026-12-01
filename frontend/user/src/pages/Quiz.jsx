@@ -1,6 +1,8 @@
+
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
+import API_URL from "../api";
 
 function Quiz() {
   const { id } = useParams();
@@ -17,7 +19,7 @@ function Quiz() {
     const fetchCourse = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:3000/api/courses/${id}`
+          `${API_URL}/api/courses/${id}`
         );
 
         const data = response.data.course || response.data;

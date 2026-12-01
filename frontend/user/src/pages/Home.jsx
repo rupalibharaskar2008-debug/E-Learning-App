@@ -1,7 +1,9 @@
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import Lightfall from "../components/Lightfall";
+import API_URL from "../api";
 
 function Home() {
   const navigate = useNavigate();
@@ -26,7 +28,7 @@ function Home() {
     try {
       // Get all courses from MongoDB
       const response = await axios.get(
-        "http://localhost:3000/api/courses"
+        `${API_URL}/api/courses`
       );
 
       const courses = response.data.courses || [];
@@ -72,12 +74,12 @@ function Home() {
           .toLowerCase()
           .trim();
 
-        // Every important search word must be present
-        // in the course title
-        return searchWords.length > 0 &&
+        return (
+          searchWords.length > 0 &&
           searchWords.every((word) =>
             title.includes(word)
-          );
+          )
+        );
       });
 
       // Save original search
@@ -128,10 +130,7 @@ function Home() {
   return (
     <div className="min-h-screen overflow-hidden bg-[#020617] text-white">
 
-      {/* =====================================================
-          SMART COURSE SEARCH
-          BELOW NAVBAR
-      ===================================================== */}
+      {/* SMART COURSE SEARCH */}
 
       <section className="relative z-30 bg-[#020617] px-6 py-6">
 
@@ -221,10 +220,7 @@ function Home() {
 
       </section>
 
-
-      {/* =====================================================
-          HERO SECTION
-      ===================================================== */}
+      {/* HERO SECTION */}
 
       <section className="relative min-h-[550px] overflow-hidden">
 
@@ -245,7 +241,6 @@ function Home() {
         </div>
 
         <div className="absolute inset-0 bg-black/20"></div>
-
 
         {/* HERO CONTENT */}
 
@@ -344,7 +339,6 @@ function Home() {
 
           </div>
 
-
           {/* RIGHT SIDE */}
 
           <div className="relative flex items-center justify-center md:justify-end">
@@ -434,10 +428,7 @@ function Home() {
 
       </section>
 
-
-      {/* =====================================================
-          FEATURES SECTION
-      ===================================================== */}
+      {/* FEATURES SECTION */}
 
       <section className="relative bg-[#020617] px-6 py-20">
 
@@ -459,7 +450,6 @@ function Home() {
             </p>
 
           </div>
-
 
           <div className="grid gap-6 md:grid-cols-3">
 
@@ -495,7 +485,6 @@ function Home() {
 
             </div>
 
-
             {/* Feature 2 */}
 
             <div
@@ -527,7 +516,6 @@ function Home() {
               </p>
 
             </div>
-
 
             {/* Feature 3 */}
 
@@ -567,10 +555,7 @@ function Home() {
 
       </section>
 
-
-      {/* =====================================================
-          AI CALL TO ACTION
-      ===================================================== */}
+      {/* AI CALL TO ACTION */}
 
       <section
         className="

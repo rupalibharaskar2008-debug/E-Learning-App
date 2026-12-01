@@ -1,4 +1,6 @@
+
 import { useEffect, useState } from "react";
+import API_URL from "../api";
 
 function Dashboard() {
   const [totalCourses, setTotalCourses] = useState(0);
@@ -12,7 +14,7 @@ function Dashboard() {
   const fetchDashboardData = async () => {
     try {
       const coursesResponse = await fetch(
-        "http://localhost:3000/api/courses"
+        `${API_URL}/api/courses`
       );
 
       const coursesData = await coursesResponse.json();
@@ -34,7 +36,7 @@ function Dashboard() {
       setCategories(uniqueCategories.length);
 
       const usersResponse = await fetch(
-        "http://localhost:3000/api/users"
+        `${API_URL}/api/users`
       );
 
       const usersData = await usersResponse.json();
@@ -68,9 +70,7 @@ function Dashboard() {
 
         {/* Courses */}
         <div className="group bg-white rounded-2xl p-6 shadow-md border border-purple-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-
           <div className="flex items-center justify-between">
-
             <div>
               <p className="text-gray-500 text-sm font-medium">
                 Total Courses
@@ -84,7 +84,6 @@ function Dashboard() {
             <div className="w-14 h-14 rounded-2xl bg-purple-100 flex items-center justify-center text-3xl group-hover:scale-110 transition">
               📚
             </div>
-
           </div>
 
           <p className="text-xs text-gray-400 mt-4">
@@ -94,9 +93,7 @@ function Dashboard() {
 
         {/* Users */}
         <div className="group bg-white rounded-2xl p-6 shadow-md border border-pink-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-
           <div className="flex items-center justify-between">
-
             <div>
               <p className="text-gray-500 text-sm font-medium">
                 Total Users
@@ -110,7 +107,6 @@ function Dashboard() {
             <div className="w-14 h-14 rounded-2xl bg-pink-100 flex items-center justify-center text-3xl group-hover:scale-110 transition">
               👥
             </div>
-
           </div>
 
           <p className="text-xs text-gray-400 mt-4">
@@ -120,9 +116,7 @@ function Dashboard() {
 
         {/* Enrollments */}
         <div className="group bg-white rounded-2xl p-6 shadow-md border border-blue-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-
           <div className="flex items-center justify-between">
-
             <div>
               <p className="text-gray-500 text-sm font-medium">
                 Enrollments
@@ -136,7 +130,6 @@ function Dashboard() {
             <div className="w-14 h-14 rounded-2xl bg-blue-100 flex items-center justify-center text-3xl group-hover:scale-110 transition">
               🎓
             </div>
-
           </div>
 
           <p className="text-xs text-gray-400 mt-4">
@@ -146,9 +139,7 @@ function Dashboard() {
 
         {/* Categories */}
         <div className="group bg-white rounded-2xl p-6 shadow-md border border-emerald-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-
           <div className="flex items-center justify-between">
-
             <div>
               <p className="text-gray-500 text-sm font-medium">
                 Categories
@@ -162,7 +153,6 @@ function Dashboard() {
             <div className="w-14 h-14 rounded-2xl bg-emerald-100 flex items-center justify-center text-3xl group-hover:scale-110 transition">
               🗂️
             </div>
-
           </div>
 
           <p className="text-xs text-gray-400 mt-4">
@@ -174,7 +164,6 @@ function Dashboard() {
 
       {/* Quick Actions */}
       <div className="bg-white rounded-2xl shadow-md p-7">
-
         <div className="flex items-center justify-between mb-6">
           <div>
             <h2 className="text-xl font-bold text-gray-800">
@@ -235,12 +224,10 @@ function Dashboard() {
           </button>
 
         </div>
-
       </div>
 
       {/* Platform Overview */}
       <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-7 border border-purple-100">
-
         <h2 className="text-xl font-bold text-gray-800">
           LearnHub Platform Overview 🚀
         </h2>
@@ -251,7 +238,6 @@ function Dashboard() {
         </p>
 
         <div className="flex flex-wrap gap-3 mt-5">
-
           <span className="px-4 py-2 rounded-full bg-white text-purple-700 text-sm font-medium shadow-sm">
             🎓 Student Learning
           </span>
@@ -267,9 +253,7 @@ function Dashboard() {
           <span className="px-4 py-2 rounded-full bg-white text-emerald-600 text-sm font-medium shadow-sm">
             🚀 Skill Development
           </span>
-
         </div>
-
       </div>
 
     </div>

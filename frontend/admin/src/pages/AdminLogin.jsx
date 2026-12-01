@@ -1,6 +1,9 @@
+
+
 import { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import API_URL from "../api";
 
 function AdminLogin() {
   const [email, setEmail] = useState("");
@@ -9,16 +12,14 @@ function AdminLogin() {
 
   const navigate = useNavigate();
 
-  // ==============================
   // Admin Login
-  // ==============================
   const handleLogin = async (e) => {
     e.preventDefault();
     setMessage("");
 
     try {
       const response = await axios.post(
-        "http://localhost:3000/api/admin/login",
+        `${API_URL}/api/admin/login`,
         {
           email,
           password,
@@ -26,10 +27,7 @@ function AdminLogin() {
       );
 
       if (response.data.message === "Admin login successful") {
-        // Save admin login status
         localStorage.setItem("adminLoggedIn", "true");
-
-        // Go to Admin Dashboard
         navigate("/admin/dashboard");
       } else {
         setMessage("Invalid email or password");
@@ -44,11 +42,8 @@ function AdminLogin() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-600 via-pink-500 to-purple-800 px-4">
-
-      {/* Login Card */}
       <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-2xl">
 
-        {/* Heading */}
         <div className="mb-8 text-center">
           <h1 className="text-3xl font-bold text-purple-700">
             Admin Login
@@ -59,10 +54,7 @@ function AdminLogin() {
           </p>
         </div>
 
-        {/* Login Form */}
         <form onSubmit={handleLogin}>
-
-          {/* Email */}
           <div className="mb-5">
             <label className="mb-2 block font-semibold text-gray-700">
               Email
@@ -78,7 +70,6 @@ function AdminLogin() {
             />
           </div>
 
-          {/* Password */}
           <div className="mb-5">
             <label className="mb-2 block font-semibold text-gray-700">
               Password
@@ -94,7 +85,6 @@ function AdminLogin() {
             />
           </div>
 
-          {/* Login Button */}
           <button
             type="submit"
             className="w-full rounded-lg bg-purple-600 py-3 font-semibold text-white transition hover:bg-purple-700"
@@ -102,14 +92,13 @@ function AdminLogin() {
             Login
           </button>
 
-          {/* Error Message */}
           {message && (
             <p className="mt-4 text-center text-sm font-medium text-red-500">
               {message}
             </p>
           )}
-
         </form>
+
       </div>
     </div>
   );

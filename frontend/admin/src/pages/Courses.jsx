@@ -1,5 +1,7 @@
+
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import API_URL from "../api";
 
 function Courses() {
   const [courses, setCourses] = useState([]);
@@ -16,7 +18,7 @@ function Courses() {
       setError("");
 
       const response = await fetch(
-        "http://localhost:3000/api/courses"
+        `${API_URL}/api/courses`
       );
 
       if (!response.ok) {
@@ -64,7 +66,7 @@ function Courses() {
       setMessage("");
 
       const response = await fetch(
-        `http://localhost:3000/api/courses/${id}`,
+        `${API_URL}/api/courses/${id}`,
         {
           method: "DELETE",
         }
